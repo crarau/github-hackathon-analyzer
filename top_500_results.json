@@ -1,0 +1,267 @@
+{
+  "timestamp": "2025-09-06T02:02:13.681974",
+  "total_analyzed": 100,
+  "processing_time": 21.73080348968506,
+  "top_20": [
+    {
+      "rank": 1,
+      "name": "system_prompts_leaks",
+      "stars": 19068,
+      "language": "JavaScript",
+      "url": "https://github.com/asgeirtj/system_prompts_leaks",
+      "scores": {
+        "hackathon": 60,
+        "ai": 30,
+        "complexity": 45,
+        "final": 50.0
+      }
+    },
+    {
+      "rank": 2,
+      "name": "LightRAG",
+      "stars": 20417,
+      "language": "Python",
+      "url": "https://github.com/HKUDS/LightRAG",
+      "scores": {
+        "hackathon": 60,
+        "ai": 30,
+        "complexity": 50,
+        "final": 49.0
+      }
+    },
+    {
+      "rank": 3,
+      "name": "void",
+      "stars": 26884,
+      "language": "TypeScript",
+      "url": "https://github.com/voideditor/void",
+      "scores": {
+        "hackathon": 60,
+        "ai": 30,
+        "complexity": 60,
+        "final": 47.0
+      }
+    },
+    {
+      "rank": 4,
+      "name": "browser-use",
+      "stars": 69314,
+      "language": "Python",
+      "url": "https://github.com/browser-use/browser-use",
+      "scores": {
+        "hackathon": 60,
+        "ai": 20,
+        "complexity": 50,
+        "final": 46.0
+      }
+    },
+    {
+      "rank": 5,
+      "name": "agenticSeek",
+      "stars": 21726,
+      "language": "Python",
+      "url": "https://github.com/Fosowl/agenticSeek",
+      "scores": {
+        "hackathon": 60,
+        "ai": 20,
+        "complexity": 50,
+        "final": 46.0
+      }
+    },
+    {
+      "rank": 6,
+      "name": "Janus",
+      "stars": 17530,
+      "language": "Python",
+      "url": "https://github.com/deepseek-ai/Janus",
+      "scores": {
+        "hackathon": 60,
+        "ai": 20,
+        "complexity": 50,
+        "final": 46.0
+      }
+    },
+    {
+      "rank": 7,
+      "name": "deer-flow",
+      "stars": 16812,
+      "language": "Python",
+      "url": "https://github.com/bytedance/deer-flow",
+      "scores": {
+        "hackathon": 60,
+        "ai": 20,
+        "complexity": 50,
+        "final": 46.0
+      }
+    },
+    {
+      "rank": 8,
+      "name": "langextract",
+      "stars": 14589,
+      "language": "Python",
+      "url": "https://github.com/google/langextract",
+      "scores": {
+        "hackathon": 60,
+        "ai": 20,
+        "complexity": 50,
+        "final": 46.0
+      }
+    },
+    {
+      "rank": 9,
+      "name": "openai-agents-python",
+      "stars": 14337,
+      "language": "Python",
+      "url": "https://github.com/openai/openai-agents-python",
+      "scores": {
+        "hackathon": 60,
+        "ai": 20,
+        "complexity": 50,
+        "final": 46.0
+      }
+    },
+    {
+      "rank": 10,
+      "name": "adk-python",
+      "stars": 12761,
+      "language": "Python",
+      "url": "https://github.com/google/adk-python",
+      "scores": {
+        "hackathon": 60,
+        "ai": 20,
+        "complexity": 50,
+        "final": 46.0
+      }
+    },
+    {
+      "rank": 11,
+      "name": "claude-task-master",
+      "stars": 21664,
+      "language": "JavaScript",
+      "url": "https://github.com/eyaltoledano/claude-task-master",
+      "scores": {
+        "hackathon": 60,
+        "ai": 10,
+        "complexity": 45,
+        "final": 44.0
+      }
+    },
+    {
+      "rank": 12,
+      "name": "suna",
+      "stars": 17881,
+      "language": "TypeScript",
+      "url": "https://github.com/kortix-ai/suna",
+      "scores": {
+        "hackathon": 60,
+        "ai": 20,
+        "complexity": 60,
+        "final": 44.0
+      }
+    },
+    {
+      "rank": 13,
+      "name": "deep-research",
+      "stars": 17644,
+      "language": "TypeScript",
+      "url": "https://github.com/dzhng/deep-research",
+      "scores": {
+        "hackathon": 60,
+        "ai": 20,
+        "complexity": 60,
+        "final": 44.0
+      }
+    },
+    {
+      "rank": 14,
+      "name": "opcode",
+      "stars": 15635,
+      "language": "TypeScript",
+      "url": "https://github.com/getAsterisk/opcode",
+      "scores": {
+        "hackathon": 60,
+        "ai": 20,
+        "complexity": 60,
+        "final": 44.0
+      }
+    },
+    {
+      "rank": 15,
+      "name": "dyad",
+      "stars": 14472,
+      "language": "TypeScript",
+      "url": "https://github.com/dyad-sh/dyad",
+      "scores": {
+        "hackathon": 60,
+        "ai": 20,
+        "complexity": 60,
+        "final": 44.0
+      }
+    },
+    {
+      "rank": 16,
+      "name": "12-factor-agents",
+      "stars": 13754,
+      "language": "TypeScript",
+      "url": "https://github.com/humanlayer/12-factor-agents",
+      "scores": {
+        "hackathon": 60,
+        "ai": 20,
+        "complexity": 60,
+        "final": 44.0
+      }
+    },
+    {
+      "rank": 17,
+      "name": "markitdown",
+      "stars": 72907,
+      "language": "Python",
+      "url": "https://github.com/microsoft/markitdown",
+      "scores": {
+        "hackathon": 60,
+        "ai": 10,
+        "complexity": 50,
+        "final": 43.0
+      }
+    },
+    {
+      "rank": 18,
+      "name": "cursor-free-vip",
+      "stars": 35120,
+      "language": "Python",
+      "url": "https://github.com/yeongpin/cursor-free-vip",
+      "scores": {
+        "hackathon": 60,
+        "ai": 10,
+        "complexity": 50,
+        "final": 43.0
+      }
+    },
+    {
+      "rank": 19,
+      "name": "dia",
+      "stars": 18257,
+      "language": "Python",
+      "url": "https://github.com/nari-labs/dia",
+      "scores": {
+        "hackathon": 60,
+        "ai": 10,
+        "complexity": 50,
+        "final": 43.0
+      }
+    },
+    {
+      "rank": 20,
+      "name": "Wan2.1",
+      "stars": 13949,
+      "language": "Python",
+      "url": "https://github.com/Wan-Video/Wan2.1",
+      "scores": {
+        "hackathon": 60,
+        "ai": 10,
+        "complexity": 50,
+        "final": 43.0
+      }
+    }
+  ]
+}

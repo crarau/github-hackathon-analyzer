@@ -1,0 +1,14 @@
+FROM python:3.10-slim
+
+WORKDIR /app
+
+# Install dependencies
+COPY requirements-solace.txt .
+RUN pip install --no-cache-dir -r requirements-solace.txt
+
+# Copy application code
+COPY models.py .
+COPY solace_agent_service.py .
+
+# Run the agent based on environment variable
+CMD ["python", "solace_agent_service.py"]

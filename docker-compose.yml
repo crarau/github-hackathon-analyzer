@@ -1,0 +1,129 @@
+version: '3.8'
+
+services:
+  # Solace PubSub+ Event Broker
+  solace:
+    image: solace/solace-pubsub-standard:latest
+    container_name: solace-pubsub
+    ports:
+      - "8080:8080"     # SEMP/Web Admin
+      - "55555:55555"   # SMF (Solace Messaging)
+      - "8008:8008"     # Web Messaging
+      - "1883:1883"     # MQTT
+      - "5672:5672"     # AMQP
+    environment:
+      - username_admin_globalaccesslevel=admin
+      - username_admin_password=admin
+    volumes:
+      - solace-data:/var/lib/solace
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    networks:
+      - hackathon-net
+
+  # Orchestrator Service
+  orchestrator:
+    build:
+      context: .
+      dockerfile: Dockerfile.orchestrator
+    container_name: hackathon-orchestrator
+    depends_on:
+      solace:
+        condition: service_healthy
+    environment:
+      - SOLACE_HOST=solace:55555
+      - SOLACE_VPN=default
+      - SOLACE_USERNAME=admin
+      - SOLACE_PASSWORD=admin
+      - GITHUB_TOKEN=${GITHUB_TOKEN}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+    volumes:
+      - ./results:/app/results
+    networks:
+      - hackathon-net
+    restart: unless-stopped
+
+  # AI Detector Agent (can scale: docker-compose up --scale ai-detector=3)
+  ai-detector:
+    build:
+      context: .
+      dockerfile: Dockerfile.agent
+    environment:
+      - AGENT_TYPE=ai_detector
+      - SOLACE_HOST=solace:55555
+      - SOLACE_VPN=default
+      - SOLACE_USERNAME=admin
+      - SOLACE_PASSWORD=admin
+    depends_on:
+      solace:
+        condition: service_healthy
+    networks:
+      - hackathon-net
+    restart: unless-stopped
+    deploy:
+      replicas: 2  # Run 2 instances for load balancing
+
+  # Complexity Analyzer Agent
+  complexity-analyzer:
+    build:
+      context: .
+      dockerfile: Dockerfile.agent
+    environment:
+      - AGENT_TYPE=complexity_analyzer
+      - SOLACE_HOST=solace:55555
+      - SOLACE_VPN=default
+      - SOLACE_USERNAME=admin
+      - SOLACE_PASSWORD=admin
+    depends_on:
+      solace:
+        condition: service_healthy
+    networks:
+      - hackathon-net
+    restart: unless-stopped
+    deploy:
+      replicas: 2
+
+  # Hackathon Suitability Agent
+  hackathon-evaluator:
+    build:
+      context: .
+      dockerfile: Dockerfile.agent
+    environment:
+      - AGENT_TYPE=hackathon_evaluator
+      - SOLACE_HOST=solace:55555
+      - SOLACE_VPN=default
+      - SOLACE_USERNAME=admin
+      - SOLACE_PASSWORD=admin
+    depends_on:
+      solace:
+        condition: service_healthy
+    networks:
+      - hackathon-net
+    restart: unless-stopped
+    deploy:
+      replicas: 2
+
+  # Optional: Monitoring Dashboard
+  monitor:
+    build:
+      context: .
+      dockerfile: Dockerfile.monitor
+    container_name: hackathon-monitor
+    ports:
+      - "5000:5000"
+    depends_on:
+      - solace
+    environment:
+      - SOLACE_HOST=solace:55555
+    networks:
+      - hackathon-net
+
+networks:
+  hackathon-net:
+    driver: bridge
+
+volumes:
+  solace-data:
